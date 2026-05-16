@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10243a"/>
+      <stop offset="50%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#0a1622"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5ce6e6"/>
+      <stop offset="100%" stop-color="#00a8ad"/>
+    </linearGradient>
+    <linearGradient id="title-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00c2c7"/>
+      <stop offset="100%" stop-color="#f39c12"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.3" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#f39c12" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f39c12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.7" cy="0.7" r="0.5">
+      <stop offset="0%" stop-color="#00c2c7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#00c2c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Decorative crystals -->
+  <g opacity="0.22">
+    <polygon points="140,420 200,470 180,560 100,560 80,470" fill="#00c2c7"/>
+    <polygon points="1060,160 1130,210 1110,310 1010,310 990,210" fill="#f39c12"/>
+    <polygon points="1080,440 1140,470 1130,540 1060,540 1050,480" fill="#00c2c7"/>
+  </g>
+
+  <!-- Main crystal -->
+  <g transform="translate(180,165)">
+    <circle cx="150" cy="150" r="170" fill="#f39c12" opacity="0.18"/>
+    <polygon points="150,20 270,110 230,280 70,280 30,110"
+             fill="url(#crystal)" stroke="#f39c12" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="150,20 230,110 150,160 70,110" fill="#5ce6e6" opacity="0.7"/>
+    <polygon points="150,160 230,110 230,280" fill="#0a1622" opacity="0.25"/>
+  </g>
+
+  <!-- Title block -->
+  <g transform="translate(540,210)">
+    <text x="0" y="0"
+          font-family="Cinzel, Georgia, serif"
+          font-weight="900"
+          font-size="92"
+          fill="url(#title-grad)"
+          letter-spacing="6">CRYSTAL</text>
+    <text x="0" y="92"
+          font-family="Cinzel, Georgia, serif"
+          font-weight="900"
+          font-size="92"
+          fill="url(#title-grad)"
+          letter-spacing="6">RUINS</text>
+    <text x="6" y="148"
+          font-family="Cinzel, Georgia, serif"
+          font-weight="400"
+          font-size="22"
+          fill="#a86205"
+          letter-spacing="8">РАЗМЕСТИ &#xB7; ОЧИСТИ &#xB7; ВЫЖИВАЙ</text>
+    <text x="6" y="220"
+          font-family="Georgia, serif"
+          font-size="26"
+          fill="#7a8a9e">Атмосферная головоломка с биомами,</text>
+    <text x="6" y="254"
+          font-family="Georgia, serif"
+          font-size="26"
+          fill="#7a8a9e">реликвиями и оффлайн-режимом.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="592"
+        font-family="Cinzel, Georgia, serif"
+        font-size="20"
+        fill="#5c6b80"
+        text-anchor="middle"
+        letter-spacing="4">Играй в браузере &#xB7; PWA &#xB7; бесплатно</text>
+</svg>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Crystal Ruins — головоломка про кристаллы и руины</title>
+
+<!-- SEO -->
+<meta name="description" content="Crystal Ruins — атмосферная головоломка: размещай фигуры, очищай линии, открывай биомы, собирай реликвии. Бесплатно, без установки, играй прямо в браузере.">
+<meta name="keywords" content="Crystal Ruins, кристальные руины, головоломка, блок пазл, block puzzle, игра в браузере, PWA, офлайн игра">
+<meta name="author" content="Crystal Ruins">
+<meta name="robots" content="index,follow">
+
+<!-- Theme & PWA -->
+<meta name="theme-color" content="#0d1b2a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9eef5" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crystal Ruins">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Crystal Ruins">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph (Facebook, VK, Telegram) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crystal Ruins — головоломка про кристаллы и руины">
+<meta property="og:description" content="Размещай фигуры, очищай линии, открывай биомы и реликвии. Играй бесплатно в браузере.">
+<meta property="og:image" content="./icons/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crystal Ruins — атмосферная головоломка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Crystal Ruins">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crystal Ruins — головоломка">
+<meta name="twitter:description" content="Размещай фигуры, очищай линии, открывай биомы и реликвии.">
+<meta name="twitter:image" content="./icons/og-image.png">
+<meta name="twitter:image:alt" content="Crystal Ruins — атмосферная головоломка">
+
+<!-- Icons & Manifest -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+<link rel="shortcut icon" href="./icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="mask-icon" href="./icons/icon.svg" color="#00c2c7">
+
+<!-- Preconnect to Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<div id="rotate-prompt">Поверни телефон ↻</div>
+<div id="resonanceFlash"></div>
+<div id="ad-overlay" class="ad-overlay"><div class="ad-text">Смотрим рекламу...</div></div>
+<div id="epochAnnounce" class="epoch-announce"></div>
+
+<!-- Procedural per-biome background layer -->
+<div id="biome-bg"></div>
+<!-- Per-biome animated particles container -->
+<div id="biome-particles" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden"></div>
+
+<!-- SVG Background -->
+<svg id="bg-svg" xmlns="http://www.w3.org/2000/svg">
+  <g id="bg-runes"></g>
+</svg>
+
+<!-- Tutorial -->
+<div id="tutorialOverlay" class="tutorial-overlay">
+  <div class="tutorial-box">
+    <h3 id="tutTitle" style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:8px">Шаг 1</h3>
+    <p id="tutText" style="color:var(--text2);font-size:.85rem;line-height:1.4;margin-bottom:16px">Текст</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="nextTutorialStep()">Понятно</button>
+      <button class="btn btn-sm" id="tutSkipBtn" onclick="skipTutorial()">Пропустить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Menu -->
+<div id="menuScreen" class="screen">
+  <div class="menu-title">CRYSTAL RUINS</div>
+  <div class="menu-sub">Размести &middot; Очисти &middot; Выживай</div>
+  <div class="menu-best">Лучший счёт: <span id="menuBest">0</span></div>
+  <div class="menu-stats">Линий: <span id="menuLines">0</span> | Игр: <span id="menuGames">0</span></div>
+  <div class="menu-shards">💎 <span id="menuShards">0</span> Осколков</div>
+  <div class="menu-progress-wrap">
+    <div class="menu-progress-label">Раскопки</div>
+    <div class="menu-progress-bar"><div class="menu-progress-fill" id="menuProgressFill"></div></div>
+    <div class="menu-depth">Глубина: <span id="menuDepth">0</span> / 6</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn" onclick="startGame(false)">В руины</button>
+    <button class="btn btn-sm" onclick="openDaily()" style="background:linear-gradient(180deg, rgba(255,215,0,0.1), transparent); border-color:rgba(255,215,0,0.5)">Алтарь</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-sm" onclick="openShop()">Коллекция</button>
+    <button class="btn btn-sm" onclick="openKeeper()">Хранитель</button>
+    <button class="btn btn-sm" onclick="openSettings()">Настройки</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="settingsScreen" class="screen hidden">
+  <div class="menu-title" style="font-size:1.5rem">НАСТРОЙКИ</div>
+  <div class="settings-card">
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Тёмная тема</div>
+        <div class="settings-hint">Переключи день/ночь</div>
+      </div>
+      <div class="switch" id="themeSwitch" onclick="toggleTheme()"></div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Звук</div>
+        <div class="settings-hint">Музыка и эффекты</div>
+      </div>
+      <div class="switch" id="soundSwitch" onclick="toggleSoundSwitch()"></div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Вибрация</div>
+        <div class="settings-hint">Тактильный отклик</div>
+      </div>
+      <div class="switch" id="vibrationSwitch" onclick="toggleVibration()"></div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Фон биомов</div>
+        <div class="settings-hint">Анимированные частицы</div>
+      </div>
+      <div class="switch" id="particlesSwitch" onclick="toggleParticles()"></div>
+    </div>
+  </div>
+  <button class="btn btn-sm" style="margin-top:16px" onclick="closeSettings()">Назад</button>
+</div>
+
+<!-- Game Over -->
+<div id="goScreen" class="screen hidden go-overlay">
+  <div class="go-title">Руины забрали тебя</div>
+  <div class="go-score" id="goScore">0</div>
+  <div id="goNew" class="go-new" style="display:none">&#10022; Новый рекорд &#10022;</div>
+  <div class="go-breakdown" id="goBreakdown">
+    <div class="row"><div>Линий очищено:</div><span id="goLines">0</span></div>
+    <div class="row"><div>Макс. комбо:</div><span id="goMaxCombo">0</span></div>
+    <div class="row"><div>Осколков получено:</div><span id="goShardsEarned">0</span></div>
+    <div class="row"><div>Биом:</div><span id="goBiome">—</span></div>
+  </div>
+  <div class="go-stats">Всего игр: <span id="goTotalGames">0</span></div>
+  <div class="go-best">Лучший: <span id="goBest">0</span></div>
+  <div class="go-best" id="goDailyBestWrap" style="display:none">Лучший за день: <span id="goDailyBest">0</span></div>
+  <button class="btn" id="continueBtn" style="display:none" onclick="useContinue()">Продолжить (Реклама)</button>
+  <button class="btn btn-sm" id="continueShardsBtn" style="display:none" onclick="useContinueShards()">Продолжить (20 💎)</button>
+  <button class="btn" onclick="startGame(isDailyMode)">Заново</button>
+  <button class="btn btn-sm" onclick="goHome()">В меню</button>
+</div>
+
+<!-- Shop -->
+<div id="shopScreen" class="screen hidden">
+  <div class="menu-title" style="font-size:1.5rem">КОЛЛЕКЦИЯ</div>
+  <div class="menu-shards">💎 <span id="shopShards">0</span></div>
+  <div class="shop-grid" id="shopGrid"></div>
+  <button class="btn btn-sm" style="margin-top:20px" onclick="closeShop()">Назад</button>
+</div>
+
+<!-- Keeper -->
+<div id="keeperScreen" class="screen hidden">
+  <div class="menu-title" style="font-size:1.5rem">ХРАНИТЕЛЬ РУИН</div>
+  <p style="max-width:300px;text-align:center;margin:20px 0;color:var(--text2);font-size:.8rem">Подписка дарует безлимитные игры, x2 осколки, эксклюзивный скин и ранний доступ к эпохам.</p>
+  <button class="btn" onclick="alert('Интеграция платёжной системы')">Подписаться</button>
+  <button class="btn btn-sm" style="margin-top:10px" onclick="closeKeeper()">Назад</button>
+</div>
+
+<!-- Game -->
+<div id="gameScreen">
+  <div class="score-bar">
+    <div class="score-left">
+      <div class="label">Счёт</div>
+      <div class="val" id="scoreEl">0</div>
+    </div>
+    <div class="score-center">
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Звук">🔊</button>
+      <button class="icon-btn" id="pauseBtn" onclick="togglePause()" title="Пауза">⏸</button>
+    </div>
+    <div class="score-right">
+      <div class="label">Лучший</div>
+      <div class="val"><span id="bestEl">0</span></div>
+    </div>
+  </div>
+  <div class="biome-indicator">
+    <span class="b-icon" id="biomeIcon">❄️</span>
+    <span class="b-name" id="biomeName">Ледяные руины</span>
+  </div>
+  <div class="biome-bar"><div class="biome-fill" id="biomeFill"></div></div>
+  <div class="combo-bar">
+    <div class="combo-text" id="comboBar"></div>
+    <div class="grace-indicator" id="graceIcon">⧖</div>
+  </div>
+  <div class="board-wrap">
+    <div class="relic-slot" id="relicSlot" onclick="activateRelic()" style="display:none"><span class="relic-icon" id="relicIcon"></span></div>
+    <svg class="hot-timer-svg" id="hotTimerSvg" viewBox="0 0 356 356"><circle class="hot-timer-circle" id="hotTimerCircle" cx="178" cy="178" r="170"/></svg>
+    <div id="critical-warning">КРИТИЧЕСКОЕ ЗАПОЛНЕНИЕ</div>
+    <div id="board"></div>
+    <div class="combo-popup" id="comboPopup"></div>
+    <div class="relic-modal" id="relicModal">
+      <div style="font-family:'Cinzel',serif;color:var(--gold)">Выбери реликвию</div>
+      <div class="relic-choice" id="relicChoice"></div>
+      <button class="btn btn-sm" onclick="skipRelic()">Пропустить</button>
+    </div>
+    <div class="relic-action-overlay" id="relicActionOverlay">
+      <div class="relic-action-box">
+        <div class="relic-action-text" id="relicActionText">Нажми на строку или столбец</div>
+        <div class="relic-action-buttons" id="relicActionButtons">
+          <button class="btn btn-sm" onclick="cancelRelicAction()">Отмена</button>
+        </div>
+      </div>
+    </div>
+    <div class="pause-overlay" id="pauseOverlay">
+      <div class="pause-title">Пауза</div>
+      <button class="btn" onclick="togglePause()">Продолжить</button>
+      <button class="btn btn-sm" onclick="goHome()">В меню</button>
+    </div>
+  </div>
+  <div class="tray"><div class="tray-inner" id="trayInner"></div></div>
+</div>
+
+<!-- noscript fallback -->
+<noscript>
+  <div style="position:fixed;inset:0;background:#0d1b2a;color:#f39c12;display:flex;align-items:center;justify-content:center;font-family:serif;font-size:1.2rem;text-align:center;padding:20px;z-index:99999">
+    Для игры Crystal Ruins нужен JavaScript.<br>Включи его в настройках браузера и обнови страницу.
+  </div>
+</noscript>
+
+<!-- Game logic -->
+<script src="./js/game.js"></script>
+</body>
+</html>

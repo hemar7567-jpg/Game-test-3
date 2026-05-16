@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — Crystal Ruins</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#10243a,#0a1622);
+    color:#e0e0e0;font-family:'Cinzel',Georgia,serif;text-align:center;padding:24px;
+  }
+  h1{font-size:clamp(2.5rem,10vw,4rem);letter-spacing:6px;color:#f39c12;margin-bottom:8px;text-shadow:0 0 24px rgba(243,156,18,.4)}
+  p{color:#7a8a9e;font-size:1rem;margin-bottom:24px;max-width:420px;line-height:1.5}
+  a{display:inline-block;color:#00c2c7;border:1px solid rgba(0,194,199,.4);padding:12px 32px;border-radius:4px;text-decoration:none;letter-spacing:2px;font-size:.85rem;text-transform:uppercase;transition:all .2s}
+  a:hover{border-color:#00c2c7;box-shadow:0 0 24px rgba(0,194,199,.25)}
+  .crystal{width:80px;height:80px;margin-bottom:24px;filter:drop-shadow(0 0 20px rgba(0,194,199,.3))}
+</style>
+</head>
+<body>
+  <svg class="crystal" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="16,2 28,12 22,30 10,30 4,12" fill="#00c2c7" stroke="#f39c12" stroke-width="1.5"/>
+    <polygon points="16,2 22,12 16,16 10,12" fill="#5ce6e6" opacity="0.7"/>
+  </svg>
+  <h1>404</h1>
+  <p>Эта руина рассыпалась в пыль. Страница не найдена — но кристаллы ждут тебя на главной.</p>
+  <a href="./">Вернуться в руины</a>
+</body>
+</html>

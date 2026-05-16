@@ -1,0 +1,24 @@
+{
+  "name": "crystal-ruins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crystal Ruins — атмосферная браузерная головоломка (block-puzzle 8x8) с биомами, реликвиями и PWA.",
+  "homepage": "./",
+  "scripts": {
+    "dev": "python -m http.server 8080",
+    "dev:node": "npx --yes serve . -p 8080",
+    "icons": "node scripts/generate-icons.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  },
+  "keywords": [
+    "game",
+    "puzzle",
+    "block-puzzle",
+    "pwa",
+    "html5",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}
